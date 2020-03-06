@@ -37,7 +37,7 @@ Once the settings have been applied it will initialise the inertial measurement 
 
 When the startup procedure has completed the device enters the DCU_RUNNING_STANDBY state and will repeatedly call the updateIdle() function. A state called DCU_RUNNING_EXPERIMENT is also available, which calls a function called updateExperiment(). Currently these two stated perform exactly the same functions.
 
-System update
+# System update
 
 A function called updateSystem() handles all essential tasks for the device and needs to be called as reguarly as possible. This handles reading of the user controls, updating the command system, reading the battery voltage, and updating the real time clock millisecond counter. The real time clock counts in seconds, minutes and hours, so an additional function is used to allow the data log timestamps to have millisecond timing.
 
@@ -55,7 +55,11 @@ During the startup procedure, two inputs from the sensor head are measured in an
 
 When the updateIdle() function is called, it uses a function called updateNow() to check if it is time to update the rest of the device. This relies on a device setting called device.updateInterval which specifies in milliseconds the interval between device updates.
 
-It is intended that during each update the sensors will be read, their values will be mapped to the haptics module, and any data will be logged to file. Any custom functions should also be updated during here as well.
+If updateNow() returns true, two functions are called:
+
+updateUser() - This updates any user supplied code, or the default sensor to haptic mapping supplied with the default firmware.
+  
+updateDataLogs() - If enabled, this will update any data logs.
 
 
 
